@@ -76,9 +76,17 @@ export async function GET() {
       }
 
       if (
-        ["console", "playstation", "xbox", "nintendo switch", "switch"].includes(
-          value
-        )
+        value === "console" ||
+        value === "playstation" ||
+        value.startsWith("playstation ") ||
+        value === "xbox" ||
+        value.startsWith("xbox ") ||
+        value === "nintendo switch" ||
+        value.startsWith("nintendo switch ") ||
+        value === "switch" ||
+        value === "switch 2" ||
+        value === "ps4" ||
+        value === "ps5"
       ) {
         platformGroups.add("Console");
       }
