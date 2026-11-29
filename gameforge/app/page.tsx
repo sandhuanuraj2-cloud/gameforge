@@ -44,6 +44,7 @@ const genreVisuals: Record<string, { icon: string; description: string }> = {
   mmorpg: { icon: "🛡️", description: "Builds, progression and group play" },
   "action-rpg": { icon: "🐉", description: "Combat, gear and character builds" },
   "role-playing-rpg": { icon: "✨", description: "Characters, quests and equipment" },
+  fighting: { icon: "🥊", description: "Matchups, combos and competitive play" },
 };
 
 const gameVisuals: Record<string, { mark: string; art: string }> = {
