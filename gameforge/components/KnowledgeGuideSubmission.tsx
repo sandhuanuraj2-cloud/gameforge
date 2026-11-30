@@ -54,16 +54,17 @@ export default function KnowledgeGuideSubmission() {
       setLoading(false);
       return;
     }
+    const supabase = client;
 
     let active = true;
-    const { data: authListener } = client.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (active) setUserId(session?.user.id ?? null);
     });
 
     async function loadForm() {
       const [userResult, gamesResult] = await Promise.all([
-        client.auth.getUser(),
-        client.from("game_catalog").select("id,slug,name").order("name"),
+        supabase.auth.getUser(),
+        supabase.from("game_catalog").select("id,slug,name").order("name"),
       ]);
 
       if (!active) return;
