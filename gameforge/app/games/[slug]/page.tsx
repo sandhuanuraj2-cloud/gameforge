@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { strategyExpansions } from "@/lib/strategy-expansion";
 import StrategyLibrary from "@/components/StrategyLibrary";
 import MobileLegendsExplorer from "@/components/MobileLegendsExplorer";
+import PublishedGameGuides from "@/components/PublishedGameGuides";
 
 const gameGuides: Record<string, { name: string; genre: string; intro: string; objective: string; plan: string[]; tips: string[]; mistakes: string[]; rolePriorities?: { role: string; focus: string; avoid: string }[]; buildRules?: string[]; lanePlans?: { role: string; early: string; mid: string; late: string; emblem: string; spell: string; build: string; }[]; matchups?: { lane: string; pick: string; why: string; warning: string; }[]; phases?: { phase: string; priorities: string[] }[]; builds?: { name: string; activity: string; difficulty: string; gear: string[]; skills: string[]; play: string[]; warning: string }[]; customStrategies?: { name: string; scenario: string; setup: string; execution: string[]; winCondition: string; adaptation: string }[] }> = {
   "mobile-legends": {
@@ -278,7 +279,7 @@ export default async function GameGuidePage({ params }: { params: Promise<{ slug
             <span className="eyebrow"><Target size={14} /> Game profile</span>
             <h1 className="hero-title !text-4xl sm:!text-6xl">{game.name}</h1>
             <p className="hero-copy">
-              Explore the available platforms and genres for this game. Strategy content will appear here as it is added and reviewed.
+              Explore this game's platforms, genres and published community or editorial strategies.
             </p>
           </div>
         </section>
@@ -298,13 +299,7 @@ export default async function GameGuidePage({ params }: { params: Promise<{ slug
             </article>
           </div>
           <div className="container mt-5">
-            <div className="empty-state">
-              <h2 className="text-lg font-extrabold text-white">No published guides yet</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
-                Builds, counters and strategy guides for this game have not been published yet. Check back as the library grows.
-              </p>
-              <Link href="/#games" className="primary-btn mt-5 inline-flex">Browse other games</Link>
-            </div>
+            <PublishedGameGuides slug={slug} />
           </div>
         </section>
         <footer className="footer">
@@ -333,6 +328,11 @@ export default async function GameGuidePage({ params }: { params: Promise<{ slug
           <span className="eyebrow"><Target size={14} /> {guide.genre} strategy guide</span>
           <h1 className="hero-title !text-4xl sm:!text-6xl">{guide.name}</h1>
           <p className="hero-copy">{guide.intro}</p>
+        </div>
+      </section>
+      <section className="section !pt-4">
+        <div className="container">
+          <PublishedGameGuides slug={slug} />
         </div>
       </section>
       {(guide.builds || guide.customStrategies) && <section className="section !py-6"><div className="container"><StrategyLibrary game={slug} builds={guide.builds || []} strategies={guide.customStrategies || []}/></div></section>}
