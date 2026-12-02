@@ -279,7 +279,7 @@ export default async function GameGuidePage({ params }: { params: Promise<{ slug
             <span className="eyebrow"><Target size={14} /> Game profile</span>
             <h1 className="hero-title !text-4xl sm:!text-6xl">{game.name}</h1>
             <p className="hero-copy">
-              Explore this game's platforms, genres and published community or editorial strategies.
+              Explore this game&apos;s platforms, genres and published community or editorial strategies.
             </p>
           </div>
         </section>
