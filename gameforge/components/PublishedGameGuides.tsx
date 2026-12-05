@@ -53,8 +53,10 @@ export default function PublishedGameGuides({ slug }: { slug: string }) {
       return;
     }
 
+    const supabase = client;
+
     async function loadGuides() {
-      const { data, error: queryError } = await client
+      const { data, error: queryError } = await supabase
         .from("game_guides")
         .select("id,slug,title,kind,summary,body,source_status,created_at,game_catalog!inner(slug)")
         .eq("status", "published")
