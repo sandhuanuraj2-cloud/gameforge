@@ -122,11 +122,15 @@ export default function PublishedGameGuides({ slug }: { slug: string }) {
                     {guide.source_status === "community-submitted" ? "Community contribution" : "Editorial guide"}
                   </span>
                 </div>
-                <h3 className="mt-3 text-lg font-extrabold">{guide.title}</h3>
+                <h3 className="mt-3 text-lg font-extrabold">
+                  <Link href={`/knowledge/${guide.slug}`} className="transition hover:text-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    {guide.title}
+                  </Link>
+                </h3>
                 <p className="mt-2 text-sm leading-6 text-slate-400">{guide.summary}</p>
                 {steps.length > 0 && (
                   <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">
-                    {steps.map((step, index) => <li key={index}>{step}</li>)}
+                    {steps.slice(0, 2).map((step, index) => <li key={index}>{step}</li>)}
                   </ol>
                 )}
                 {risks.length > 0 && (
@@ -134,9 +138,11 @@ export default function PublishedGameGuides({ slug }: { slug: string }) {
                     <strong>Limitations:</strong> {risks.join(" ")}
                   </p>
                 )}
-                <div className="mt-4 border-t border-white/10 pt-3 text-xs text-slate-500">
-                  {version && <span>{version} · </span>}
-                  Added {new Date(guide.created_at).toLocaleDateString()}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-slate-500">
+                  <span>{version && <>{version} · </>}Added {new Date(guide.created_at).toLocaleDateString()}</span>
+                  <Link href={`/knowledge/${guide.slug}`} className="text-sm font-semibold text-purple-300 underline underline-offset-2">
+                    Read full guide →
+                  </Link>
                 </div>
               </article>
             );
