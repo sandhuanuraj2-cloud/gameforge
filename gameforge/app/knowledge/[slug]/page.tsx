@@ -9,6 +9,11 @@ type GuideBody = {
   [key: string]: unknown;
 };
 
+type GuideAuthor = {
+  username: string;
+  display_name: string;
+};
+
 function stringList(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === "string")
@@ -32,12 +37,24 @@ export default async function PublishedGuidePage({
 
   const { data: guide, error } = await supabase
     .from("game_guides")
-    .select("id,slug,title,kind,summary,body,created_at,game_catalog!inner(name,slug)")
+    .select("id,slug,title,kind,summary,body,created_at,created_by,game_catalog!inner(name,slug)")
     .eq("slug", slug)
     .eq("status", "published")
     .maybeSingle();
 
   if (error || !guide) notFound();
+
+  let author: GuideAuthor | null = null;
+  if (guide.created_by) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("username,display_name")
+      .eq("id", guide.created_by)
+      .maybeSingle();
+    if (profile?.username && profile?.display_name) {
+      author = profile as GuideAuthor;
+    }
+  }
 
   const body = (guide.body ?? {}) as GuideBody;
   const steps = stringList(body.steps);
@@ -70,9 +87,15 @@ export default async function PublishedGuidePage({
           <span className="eyebrow">{game?.name ?? "Game guide"} · {labels[guide.kind] ?? "Guide"}</span>
           <h1 className="hero-title !text-4xl sm:!text-6xl">{guide.title}</h1>
           <p className="hero-copy">{guide.summary}</p>
-          <p className="mt-4 text-xs text-slate-400">
-            Published {new Date(guide.created_at).toLocaleDateString()}
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-400">
+            <span>Published {new Date(guide.created_at).toLocaleDateString()}</span>
+            <span aria-hidden="true">·</span>
+            {author ? (
+              <span>By <Link className="text-purple-300 hover:text-purple-200 underline underline-offset-4" href={`/players/${author.username}`}>{author.display_name}</Link></span>
+            ) : (
+              <span>Author not listed · Editorial library entry</span>
+            )}
+          </div>
         </div>
       </section>
       <section className="section !pt-4">
